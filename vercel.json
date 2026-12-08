@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/digital-foundry", "destination": "/digital-factory/", "permanent": true },
+    { "source": "/digital-foundry/", "destination": "/digital-factory/", "permanent": true }
+  ]
+}

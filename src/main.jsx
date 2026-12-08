@@ -17,7 +17,7 @@ import {
 import "./styles.css";
 
 const navItems = [
-  { href: "/digital-foundry", label: "Digital Foundry" },
+  { href: "/digital-factory/", label: "Digital Factory" },
   { href: "/#how-we-work", label: "How We Work" },
   { href: "/#engagement", label: "Engagement" },
   { href: "/#inquiry", label: "Start Here" },
@@ -215,25 +215,7 @@ function InquiryForm() {
   );
 }
 
-function DigitalFoundryPage() {
-  return (
-    <>
-      <Header />
-      <main className="placeholder-page">
-        <div className="container-narrow">
-          <span className="eyebrow">Digital Foundry</span>
-          <h1>Coming soon</h1>
-        </div>
-      </main>
-    </>
-  );
-}
-
 function App() {
-  if (window.location.pathname.replace(/\/$/, "") === "/digital-foundry") {
-    return <DigitalFoundryPage />;
-  }
-
   return (
     <>
       <Header />
@@ -415,6 +397,7 @@ function App() {
               </div>
               <div className="footer-section">
                 <h4>Resources</h4>
+                <a href="/digital-factory/">Digital Factory</a>
                 <a href="#case-studies">Case Studies</a>
                 <a href="#thinking">How We Think</a>
                 <a href="#blog">Blog</a>
