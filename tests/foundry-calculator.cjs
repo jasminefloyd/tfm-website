@@ -18,7 +18,7 @@ for(const path of ['/digital-foundry','/digital-foundry/']){
  assert.ok(config.redirects.some(rule=>rule.source===path && rule.destination==='/digital-factory/' && rule.permanent));
 }
 for(const [page, product, campaign] of [['maker-margin','maker-margin','maker_margin'],['rental-property','rental-ops','rental_property_ops']]){
- const src=read(__dirname+'/../public/tools/'+page+'/index.html','utf8');
+ const src=read(__dirname+'/../tools/'+page+'/index.html','utf8');
  assert.ok(src.includes('https://www.floydmethod.com/tools/'+page+'/'));
  assert.ok(src.includes('href="https://floyddesignstudio.gumroad.com/l/'+product+'?utm_source=floydmethod&amp;utm_medium=referral&amp;utm_campaign='+campaign+'"'));
  assert.ok(src.includes('id="main"'));

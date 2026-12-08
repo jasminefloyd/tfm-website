@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Free Maker Margin Calculator | The Floyd Method</title>
+    <meta name="description" content="Calculate profit and target price for one handmade product, including materials, labor, shipping and selling fees.">
+    <link rel="canonical" href="https://www.floydmethod.com/tools/maker-margin/">
+    <meta property="og:title" content="Free Maker Margin Calculator | The Floyd Method">
+    <meta property="og:description" content="Calculate profit and target price for one handmade product, including materials, labor, shipping and selling fees.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.floydmethod.com/tools/maker-margin/">
+    <meta name="theme-color" content="#fdfbf7">
+    <link rel="icon" type="image/png" href="/jf_logo.png">
+    <link rel="stylesheet" href="/src/styles.css">
+    <link rel="stylesheet" href="/src/digital-factory.css">
+    <link rel="stylesheet" href="/src/tool-pages.css">
+    <script src="/tools/maker-margin/math.js" defer></script>
+    <script src="/tools/maker-margin/calculator.js" defer></script>
+  </head>
+  <body class="factory-page">
+    <a class="factory-skip" href="#main">Skip to main content</a>
+    <div id="factory-header"></div>
+    <main id="main" class="container" tabindex="-1">
+      <section class="factory-intro">
+        <p class="eyebrow"><a href="/digital-factory/">Digital Factory</a> / Free calculator</p>
+        <h1>What do you keep when one sells?</h1>
+        <p class="text-lg factory-lead">Price one handmade product. See what’s left after materials, labor, shipping, and selling fees, then find a price that reaches your target margin.</p>
+        <a href="#calculator" class="button button-primary">Try the calculator</a>
+      </section>
+      <section id="calculator" class="calculator" aria-label="Maker margin calculator">
+        <form id="maker-form" class="card card-static factory-card calculator-form" novalidate aria-describedby="scope">
+          <h2>Run your numbers</h2>
+          <p id="scope">Start with the fictional candle example or enter your own costs. This calculator assumes one unit per order and no shipping charged to the buyer.</p>
+          <fieldset>
+            <legend>Cost to make one unit</legend>
+            <div class="field-grid">
+              <label for="materials">
+                Materials ($)
+                <input id="materials" name="materials" type="number" inputmode="decimal" min="0" step="any" value="5.25" required>
+              </label>
+              <label for="packaging">
+                Packaging ($)
+                <input id="packaging" name="packaging" type="number" inputmode="decimal" min="0" step="any" value="1.20" required>
+              </label>
+              <label for="minutes">
+                Labor minutes
+                <input id="minutes" name="minutes" type="number" inputmode="decimal" min="0" step="any" value="12" required>
+              </label>
+              <label for="labor">
+                Labor rate ($/hour)
+                <input id="labor" name="labor" type="number" inputmode="decimal" min="0" step="any" value="30" required>
+              </label>
+              <label for="other">
+                Other cost per unit ($)
+                <input id="other" name="other" type="number" inputmode="decimal" min="0" step="any" value="0.60" required>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Cost to sell and ship</legend>
+            <div class="field-grid">
+              <label for="shipping">
+                Shipping you pay ($)
+                <input id="shipping" name="shipping" type="number" inputmode="decimal" min="0" step="any" value="6.25" required>
+              </label>
+              <label for="platform">
+                Platform fee (%)
+                <input id="platform" name="platform" type="number" inputmode="decimal" min="0" max="100" step="any" value="6.5" required>
+              </label>
+              <label for="payment">
+                Payment fee (%)
+                <input id="payment" name="payment" type="number" inputmode="decimal" min="0" max="100" step="any" value="3" required>
+              </label>
+              <label for="fixed">
+                Fixed fee per order ($)
+                <input id="fixed" name="fixed" type="number" inputmode="decimal" min="0" step="any" value="0.45" required>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Your price and target</legend>
+            <div class="field-grid">
+              <label for="price">
+                Test price ($)
+                <input id="price" name="price" type="number" inputmode="decimal" min="0.01" step="any" value="32" required>
+              </label>
+              <label for="target">
+                Target contribution margin (%)
+                <input id="target" name="target" type="number" inputmode="decimal" min="0" max="100" step="any" value="45" required>
+              </label>
+            </div>
+          </fieldset>
+          <p class="error" id="error" hidden role="status"></p>
+          <div class="tool-actions">
+            <button class="button button-primary" type="submit">Calculate</button>
+            <button class="button button-outline" type="reset">Reset example</button>
+          </div>
+        </form>
+        <section class="card card-static factory-card factory-sage results" aria-labelledby="result-heading">
+          <p class="eyebrow">One unit · one order</p>
+          <h2 id="result-heading">What you keep</h2>
+          <dl class="stat-list">
+            <div class="main-stat">
+              <dt>Contribution profit</dt>
+              <dd id="profit">—</dd>
+            </div>
+            <div class="main-stat">
+              <dt>Contribution margin</dt>
+              <dd id="margin">—</dd>
+            </div>
+            <div>
+              <dt>Price that meets your target</dt>
+              <dd id="goalPrice">—</dd>
+            </div>
+            <div>
+              <dt>Total cost to make one unit</dt>
+              <dd id="unitCost">—</dd>
+            </div>
+            <div>
+              <dt>Selling fees at your test price</dt>
+              <dd id="sellingFees">—</dd>
+            </div>
+          </dl>
+          <p id="decision" role="status" class="decision"></p>
+          <p class="text-sm">This is contribution before any overhead you haven’t allocated. Taxes, discounts, refunds, and multi-item orders aren’t included. Use your actual fee schedule.</p>
+          <p class="text-sm">No sign-up. The calculator doesn’t send your inputs anywhere.</p>
+          <noscript>
+            <p>Enable JavaScript to use the calculator.</p>
+          </noscript>
+        </section>
+      </section>
+      <section id="workbook" class="card card-static factory-card factory-sand workbook-offer" aria-labelledby="workbook-title">
+        <div>
+          <p class="eyebrow">The full Excel workbook</p>
+          <h2 id="workbook-title">Run the numbers for your whole catalog.</h2>
+          <p>Compare prices across channels, log orders and operating expenses, and track finished-goods inventory in one workbook. Includes a worked example and a Start Here guide.</p>
+        </div>
+        <a class="button button-primary" href="https://floyddesignstudio.gumroad.com/l/maker-margin?utm_source=floydmethod&amp;utm_medium=referral&amp;utm_campaign=maker_margin">Get Maker Margin · $149</a>
+      </section>
+    </main>
+    <footer class="factory-footer">
+      <div class="container footer-bottom">
+        <span>Digital Factory · The Floyd Method</span>
+        <div class="tool-footer-links">
+          <a href="/digital-factory/">Back to Digital Factory</a>
+          <a href="/tools/rental-property/">Rental Property Workbook</a>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="/src/digital-factory-header.jsx"></script>
+  </body>
+</html>

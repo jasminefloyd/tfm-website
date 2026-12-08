@@ -17,16 +17,20 @@ export function Logo({ href }) {
   );
 }
 
-export function Header({ currentPage, onSchedule }) {
+export function Header({ currentPage, currentSection, onSchedule }) {
   const [open, setOpen] = useState(false);
+  const links = navItems.map((item) => ({
+    ...item,
+    current: item.href === currentPage ? "page" : item.href === currentSection ? "location" : undefined,
+  }));
 
   return (
     <header className="header-wrap">
       <div className="header-pill">
-        <Logo href={currentPage ? "/" : undefined} />
+        <Logo href={currentPage || currentSection ? "/" : undefined} />
         <nav aria-label="Main navigation">
-          {navItems.map((item) => (
-            <a href={item.href} key={item.href} aria-current={item.href === currentPage ? "page" : undefined}>
+          {links.map((item) => (
+            <a href={item.href} key={item.href} aria-current={item.current}>
               {item.label}
             </a>
           ))}
@@ -49,11 +53,11 @@ export function Header({ currentPage, onSchedule }) {
         </button>
       </div>
       <div id="mobile-navigation" className={`mobile-nav ${open ? "active" : ""}`}>
-        {navItems.map((item) => (
+        {links.map((item) => (
           <a
             href={item.href}
             key={item.href}
-            aria-current={item.href === currentPage ? "page" : undefined}
+            aria-current={item.current}
             onClick={() => setOpen(false)}
           >
             {item.label}

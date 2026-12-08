@@ -1,0 +1,224 @@
+.calculator,
+.rental-intro {
+  align-items: start;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+
+.rental-intro {
+  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.calculator-form h2,
+.results h2,
+.rental-example h2,
+.workbook-offer h2 {
+  margin-bottom: 0.65rem;
+}
+
+.calculator-form fieldset {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin-top: 1.25rem;
+  min-width: 0;
+  padding-top: 0.75rem;
+}
+
+.calculator-form legend,
+.field-grid label {
+  font-weight: 700;
+}
+
+.calculator-form legend {
+  padding-right: 0.5rem;
+}
+
+.field-grid,
+.metric-pair {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.field-grid label {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.field-grid input {
+  background: var(--bg);
+  border: 1px solid #b8b9ae;
+  border-radius: 10px;
+  color: var(--fg);
+  display: block;
+  margin-top: 0.3rem;
+  min-height: 44px;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  width: 100%;
+}
+
+.field-grid input[aria-invalid="true"] {
+  border-color: #8f3b31;
+  box-shadow: 0 0 0 1px #8f3b31;
+}
+
+.factory-page main .error,
+.negative {
+  color: #8f3b31;
+}
+
+.error {
+  font-weight: 700;
+  margin: 0.8rem 0 0;
+}
+
+.tool-actions,
+.tool-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+}
+
+.tool-actions {
+  margin-top: 1.25rem;
+}
+
+.tool-actions .button,
+.workbook-offer .button {
+  text-align: center;
+}
+
+.results {
+  position: sticky;
+  top: 7rem;
+}
+
+.stat-list,
+.line-items {
+  margin-bottom: 1rem;
+}
+
+.stat-list > div,
+.line-items > div {
+  align-items: baseline;
+  border-bottom: 1px solid #c9d3c3;
+  display: flex;
+  gap: 0.65rem;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+}
+
+.stat-list dt,
+.metric-pair dt {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.stat-list dd,
+.line-items dd,
+.metric-pair dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.stat-list dd,
+.line-items dd {
+  max-width: 56%;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.main-stat dd,
+.metric-pair dd {
+  font: 600 clamp(1.35rem, 2.4vw, 1.8rem) / 1.2 "Fraunces", serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.factory-page main .decision {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.tool-note {
+  margin: 1rem 0 0;
+  max-width: 56rem;
+}
+
+.metric-pair > div {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.metric-pair dd {
+  margin-top: 0.3rem;
+}
+
+.rental-example details {
+  margin-top: 0.9rem;
+}
+
+.rental-example summary {
+  color: var(--primary-dark);
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0.65rem 0;
+}
+
+.rental-detail-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.5rem;
+}
+
+.rental-detail-grid h3 {
+  margin-bottom: 0.65rem;
+}
+
+.workbook-offer {
+  align-items: center;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.workbook-offer .button {
+  flex-shrink: 0;
+}
+
+.results p:last-of-type,
+.rental-example details p:last-child,
+.rental-detail-grid p:last-child,
+.workbook-offer p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .calculator,
+  .rental-intro,
+  .rental-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .results {
+    position: static;
+  }
+
+  .workbook-offer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 410px) {
+  .field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

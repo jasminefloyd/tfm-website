@@ -326,7 +326,7 @@ nav a:hover {
   background: var(--muted);
 }
 
-.header-wrap a[aria-current="page"] {
+.header-wrap a[aria-current] {
   color: var(--primary-dark);
   font-weight: 700;
   text-decoration: underline;
@@ -476,7 +476,7 @@ nav a:hover {
   transition: all 0.3s ease;
 }
 
-.card:hover {
+.card:where(:not(.card-static)):hover {
   border-color: rgba(93, 112, 82, 0.25);
   box-shadow: 0 12px 32px rgba(26, 26, 22, 0.07);
   transform: translateY(-3px);
