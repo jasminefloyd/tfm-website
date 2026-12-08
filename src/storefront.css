@@ -1,0 +1,117 @@
+#storefront-header {
+  display: contents;
+}
+
+.storefront-skip {
+  background: white;
+  left: 1rem;
+  padding: 0.5rem 0.75rem;
+  position: fixed;
+  top: 1rem;
+  transform: translateY(calc(-100% - 1.5rem));
+  z-index: 101;
+}
+
+.storefront-skip:focus {
+  transform: none;
+}
+
+.storefront-intro {
+  padding: clamp(3rem, 7vw, 6rem) 0 clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.storefront-lead {
+  margin: 1rem 0 1.5rem;
+  max-width: 40rem;
+}
+
+.storefront-lead,
+.product > p:not(.eyebrow),
+.product-preview span,
+.catalog-note {
+  color: #56584f;
+}
+
+.catalog {
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  scroll-margin-top: 8rem;
+}
+
+.product-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.5rem;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3.5vw, 2.25rem);
+}
+
+.product .eyebrow {
+  margin-bottom: 0.55rem;
+}
+
+.product h3 {
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  margin-bottom: 0.7rem;
+}
+
+.product-preview {
+  align-content: center;
+  background: #edf1e8;
+  border-radius: 12px;
+  display: grid;
+  flex: 1;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  padding: 1rem;
+}
+
+.product:nth-child(2) .product-preview {
+  background: #f4ebe1;
+}
+
+.product-preview strong {
+  font: 600 clamp(1.3rem, 2.6vw, 1.85rem) / 1.2 "Fraunces", serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-preview span {
+  font-size: 0.9375rem;
+}
+
+.product-actions {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-top: 1.25rem;
+}
+
+.product-actions .button {
+  min-height: 48px;
+  padding: 0.7rem 0.8rem;
+  text-align: center;
+}
+
+.catalog-note {
+  margin: 1rem 0 0;
+}
+
+.storefront-footer {
+  padding: 1.5rem 0 2.25rem;
+}
+
+@media (min-width: 769px) and (max-width: 960px), (max-width: 480px) {
+  .product-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

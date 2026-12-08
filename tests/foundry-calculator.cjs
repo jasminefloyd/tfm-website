@@ -10,7 +10,7 @@ assert.ok(calc({...sample,price:43.41}).margin>=.45);
 assert.equal(calc({...sample,materials:6.25}).goalPrice,45.61);
 assert.equal(calc({...sample,target:92}).goalPrice,null);
 assert.ok(calc({...sample,price:10}).profit<0);
-const catalog=read(__dirname+'/../public/digital-factory/index.html','utf8');
+const catalog=read(__dirname+'/../digital-factory/index.html','utf8');
 assert.ok(catalog.includes('<h1>Digital Factory</h1>'));
 assert.ok(catalog.includes('rel="canonical" href="https://www.floydmethod.com/digital-factory/"'));
 const config=JSON.parse(read(__dirname+'/../vercel.json','utf8'));

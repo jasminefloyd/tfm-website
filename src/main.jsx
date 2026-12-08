@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { createRoot } from "react-dom/client";
 import {
   BarChart3,
@@ -14,14 +14,8 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
+import { Header, Logo } from "./site-header.jsx";
 import "./styles.css";
-
-const navItems = [
-  { href: "/digital-factory/", label: "Digital Factory" },
-  { href: "/#how-we-work", label: "How We Work" },
-  { href: "/#engagement", label: "Engagement" },
-  { href: "/#inquiry", label: "Start Here" },
-];
 
 const approachCards = [
   [Target, "Clarity First", "Before we design or build anything, we understand your business problem, customer, and success metrics."],
@@ -63,54 +57,6 @@ const clients = [
 
 function scrollToId(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-}
-
-function Logo() {
-  return (
-    <div className="logo">
-      <img className="logo-icon" src="/jf_logo.png" alt="" aria-hidden="true" />
-      <span>TFM Studio</span>
-    </div>
-  );
-}
-
-function Header() {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <header className="header-wrap">
-      <div className="header-pill">
-        <Logo />
-        <nav>
-          {navItems.map((item) => (
-            <a href={item.href} key={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <button className="nav-cta" onClick={() => scrollToId("inquiry")}>
-          Schedule Call
-        </button>
-        <button
-          className={`mobile-menu ${open ? "active" : ""}`}
-          onClick={() => setOpen((value) => !value)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-      </div>
-      <div className={`mobile-nav ${open ? "active" : ""}`}>
-        {navItems.map((item) => (
-          <a href={item.href} key={item.href} onClick={() => setOpen(false)}>
-            {item.label}
-          </a>
-        ))}
-      </div>
-    </header>
-  );
 }
 
 function Card({ children, className = "" }) {
@@ -218,7 +164,7 @@ function InquiryForm() {
 function App() {
   return (
     <>
-      <Header />
+      <Header onSchedule={() => scrollToId("inquiry")} />
       <main>
         <section className="hero">
           <div className="container-narrow">
