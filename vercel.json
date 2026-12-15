@@ -4,11 +4,11 @@
     { "source": "/digital-foundry", "destination": "/digital-factory/", "permanent": true },
     { "source": "/digital-foundry/", "destination": "/digital-factory/", "permanent": true }
   ],
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "^/$",
       "has": [{ "type": "host", "value": "sciencedot\\.floydmethod\\.com" }],
-      "destination": "/science-dot.html"
+      "dest": "/science-dot.html"
     }
   ]
 }
