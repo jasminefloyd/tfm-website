@@ -1,12 +1,242 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dot Lab | A teacher's guide</title><link rel="canonical" href="https://sciencedot.floydmethod.com/"><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f8fa;color:#193344;font:16px/1.55 system-ui,sans-serif;color-scheme:light}header{background:white;border-bottom:1px solid #dbe5e8;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}header b{font-size:22px}small,.muted{color:#526975}main{max-width:1100px;margin:auto;padding:24px;display:grid;grid-template-columns:220px 1fr;gap:24px}nav{display:grid;align-content:start;gap:6px}button,select,input,textarea{font:inherit}button{cursor:pointer;border:1px solid #b9cdd3;border-radius:12px;background:white;color:#193344;padding:12px 16px;text-align:left}button:hover{background:#e8f5f2}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b46b00;outline-offset:3px}button.active{background:#d9f1eb;border-color:#16806e;font-weight:700}.primary{background:#096b60;color:white;border-color:#096b60;font-weight:700}.primary:hover{background:#07574e}.panel{background:white;border:1px solid #dbe5e8;border-radius:24px;padding:clamp(18px,4vw,40px);min-width:0;box-shadow:0 8px 30px #19334408}h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.04em;margin:10px 0 18px}h2{font-size:24px;line-height:1.2}h3{margin:8px 0}p{margin:8px 0 18px}.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:800;color:#096b60;text-transform:uppercase}.stage{background:#edf7f5;border:1px solid #cfe7e1;border-radius:18px;padding:20px;margin:20px 0}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 140px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.tile{background:white;border:1px solid #dbe5e8;border-radius:14px;padding:15px}.bubble{padding:14px;border-radius:14px;background:white;margin:10px 0;animation:appear .35s both}.teacher{background:#dce9ff;margin-left:12%}.dot{display:inline-grid;place-items:center;background:#127d70;color:white;border-radius:50%;width:76px;height:76px;font-size:34px;box-shadow:0 0 0 12px #d1ebe4;animation:float 3s ease-in-out infinite}.hero{text-align:center;padding:30px 10px}.hero .cards{margin-top:30px}.bar{height:8px;background:#dce7e9;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#127d70;transition:width .3s}.foot{display:flex;justify-content:space-between;gap:10px;margin-top:24px}.foot button{min-width:100px}label{display:block;font-weight:650;margin:12px 0 5px}input[type=text],select,textarea{width:100%;border:1px solid #aabfc5;border-radius:10px;padding:10px;background:white;color:#193344}textarea{min-height:180px}a{color:#096b60}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0}.step{border-left:3px solid #16806e;padding:8px 14px;margin:12px 0;background:white}.tag{font-size:12px;font-weight:700;color:#526975}.good{color:#096b60;font-weight:700}.warn{color:#8a4c00;font-weight:700}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes float{50%{transform:translateY(-7px)}}@media(max-width:700px){main{display:block;padding:12px}nav{display:flex;overflow:auto;margin-bottom:12px;padding:4px}nav button{white-space:nowrap;flex:none}.panel{padding:18px}header{padding:12px}.hero{padding:20px 0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* Responsive inspection refinements */
-main{grid-template-columns: minmax(0,220px) minmax(0,1fr)} aside{min-width:0} header small{text-align:right;line-height:1.3} button{min-height:44px;line-height:1.35;transition:background .15s,border-color .15s;overflow-wrap:anywhere} .primary,.foot button,.row button{text-align:center} button:disabled{cursor:default;opacity:.75} button:disabled:hover{background:white} button.active:disabled{opacity:1;background:#d9f1eb} .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))} .cards>button{min-height:56px} .row{align-items:stretch} .row>a{display:flex;align-items:center;justify-content:center;min-height:44px} .row>*{min-width:0} .foot[hidden]{display:none}.foot{border-top:1px solid #dbe5e8;padding-top:18px;align-items:center} .foot button{min-width:0} .foot button:last-child{margin-left:auto} .stage{overflow-wrap:anywhere} .stage>button{margin-top:6px} .stage>p:last-child,.tile>p:last-child{margin-bottom:0} #status:empty{display:none} #status{margin:8px 0 0} summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0} input[type=checkbox]{width:19px;height:19px;accent-color:#096b60;flex:none} label:has(.job){display:flex;align-items:center;gap:10px;min-height:44px;margin:0} input[type=text],select{min-height:44px} #count{margin:8px 0 12px} nav button{text-align:left} @media(max-width:700px){header b{white-space:nowrap;font-size:20px}header small{font-size:11px}main{padding:12px}nav{scrollbar-width:thin;gap:8px}nav button{padding:10px 12px}.panel{border-radius:18px;padding:16px}.stage{padding:14px;margin:16px 0}.hero{padding:24px 12px}.hero .cards{margin-top:24px}.row>*{flex-basis:110px}.foot{margin-top:20px}.teacher{margin-left:5%}h1{font-size:clamp(28px,7vw,38px)} } @media(max-width:360px){.row>*{flex-basis:100%}.hero .cards{grid-template-columns:1fr}.foot button{padding:10px 12px}}
-</style><header><b>◉ Dot Lab</b><small>SCIENCE TEACHER EDITION · Independent guide</small></header><main><aside><div class="bar" role="progressbar" aria-label="Chapters visited" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1"><i id="progress"></i></div><p id="count" class="muted"></p><nav id="nav" aria-label="Chapters"></nav></aside><article class="panel" id="panel"></article></main><script>
-const names=['Meet your Dot','Chat vs. Dot','Set it up','Teach it your style','Give it a job','A school day','A school week','Try a challenge','Safety check','Build your own'];let builder=null; let page=0,visited=new Set([0]),subject='Biology',stage=0,scenario=0,quiz=0,score=0,answered=false;const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const subjects={Biology:['Photosynthesis','Explain how light energy becomes chemical energy.','Compare leaf growth data; identify a controlled variable.','Carbon dioxide and water are used to make sugars; oxygen is released.'],Chemistry:['Conservation of mass','Balance equations without changing subscripts.','Balance H₂ + O₂ → H₂O.','2H₂ + O₂ → 2H₂O.'],Physics:['Newton’s second law','Use F = ma to predict acceleration.','A 2 kg cart experiences 6 N net force. Find acceleration.','3 m/s².'], 'Environmental science':['Ecosystems','Explain how energy moves through a food web.','Predict what happens when a primary consumer declines.','Effects depend on the food web; predators may lose food and producers may increase.']};
-const scenarios=[['A quiz went badly','Use these fictional class totals: 12 of 30 missed the graph question; 6 missed vocabulary. Prepare a reteach plan.','Graph interpretation is the larger gap.','5 min: model axes and units.\n10 min: pairs explain a new graph.\n5 min: independent exit ticket.\nReview answers before deciding next steps.'],['Thursday lab','Plan preparation for an approved potato osmosis lab for 30 students in 6 groups. Do not invent safety procedures.','Prepare a checklist, not a new protocol.','6 group data sheets; confirm approved materials and quantities with the existing protocol; check equipment, supervision and cleanup. Teacher verifies hazards and approves.'],['Substitute tomorrow','Make a 50-minute substitute packet using our current unit. No lab or student records.','A low-risk independent lesson.','5 min warm-up; 10 min reading; 20 min practice; 10 min discussion or written reflection; 5 min exit ticket. Include answer key and school-approved instructions.'],['Assembly cuts class','Our 50-minute lesson is now 25 minutes. Keep the main objective.','Preserve the learning goal.','5 min retrieval; 8 min model; 8 min practice; 4 min exit ticket. Move enrichment to the next class; update pacing after approval.'],['Science in the news','Find a recent credible discovery connected to our unit. Cite original sources and dates.','Research first, then teach.','Example topic: battery materials. Verify a recent paper and date, summarize evidence and uncertainty, create one discussion question. No live research runs in this demo.'],['Different learning needs','Make three versions of the same activity without using student names.','Same goal, different support.','Guided: vocabulary and worked example. Core: independent practice. Extension: interpret unfamiliar data. Teacher checks accessibility and rigor.']];
-const quizData=[['A Dot asks for a spreadsheet with student names and grades.',['Upload it to a personal account','Use approved aggregate data instead'],1,'Student records require school authorization.'],['The Dot proposes a new chemistry experiment.',['Run it tomorrow','Verify the approved protocol and safety requirements'],1,'AI is not a laboratory safety authority.'],['A parent email draft is ready.',['Review and send through approved channels','Let the Dot send it without review'],0,'Keep the teacher in control.'],['A science article has no source or date.',['Use it anyway','Ask for the original source and verify it'],1,'Check evidence before teaching it.']];
-function btn(t,fn,cls=''){return `<button class="${cls}" onclick="${fn}">${t}</button>`}function saveBuilder(){if(page===9&&$('name'))builder={name:$('name').value,grade:$('grade').value,duration:$('duration').value,when:$('when').value,jobs:[...document.querySelectorAll('.job')].map(x=>x.checked),result:$('result').value,status:$('status').textContent}}function go(n){saveBuilder();page=n;visited.add(n);stage=0;if(n===8){quiz=0;score=0;answered=false;}render();$('heading').focus({preventScroll:true});window.scrollTo(0,0);document.querySelector('nav [aria-current]').scrollIntoView({block:'nearest',inline:'nearest'});}function advance(){stage++;render();focusStage()}function focusStage(){const el=document.querySelector('.stage');if(el){el.tabIndex=-1;el.focus({preventScroll:true})}}function pick(i){scenario=i;stage=0;render();document.querySelector('.cards button.active')?.focus({preventScroll:true})}function copy(id){const el=$(id),v=el.value??el.innerText;if(!v.trim()){$('status').textContent='Generate your instructions first.';return;}const fallback=()=>{let t=document.createElement('textarea');t.value=v;document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();$('status').textContent=ok?'Copied!':'Select and copy the text manually.'};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(v).then(()=>$('status').textContent='Copied!').catch(fallback);else fallback()}function promptBox(t){return `<div class="tile"><pre id="prompt">${esc(t)}</pre></div><div class="row" style="margin-top:12px">${btn('Copy prompt',"copy('prompt')")}</div><p id="status" role="status"></p>`}function subjectPicker(){return `<label for="subject">Your subject</label><select id="subject" onchange="subject=this.value;stage=0;if(page!==9)render();else{$('result').value='';$('status').textContent='Generate again to update your instructions.';}">${Object.keys(subjects).map(s=>`<option ${s===subject?'selected':''}>${s}</option>`).join('')}</select>`}function chat(a,b){return `<div class="bubble teacher"><span class="tag">YOU</span><br>${esc(a)}</div>${stage?`<div class="bubble"><span class="tag">DOT · SIMULATED</span><br>${esc(b)}</div>`:btn('See the Dot respond','advance()','primary')}`}function render(){let s=subjects[subject],html='',title='',intro='';switch(page){case 0:title='You teach. Your Dot helps.';intro='Meet a personal AI assistant that can keep working between conversations.';html=`<div class="stage hero"><div class="dot" aria-hidden="true">✦</div><div class="cards">${['📚 Prepare lessons','🧪 Organize labs','📝 Draft quizzes','🔎 Find resources'].map(x=>`<div class="tile">${x}</div>`).join('')}</div></div><p>Try the examples here. Nothing is sent to ChatGPT, and no real tasks are scheduled.</p>${btn('Start the tour','go(1)','primary')}`;break;case 1:title='One request vs. an ongoing job';intro='A regular chat can answer a question. A Dot can be assigned ongoing responsibilities.';html=`<div class="cards"><div class="tile"><h3>Chat</h3><p>“Make a quiz.”</p><div class="step">Quiz draft</div><small>You return when you need another.</small></div><div class="tile"><h3>Dot</h3><p>“Prepare a quiz every Thursday.”</p><div class="step">Week 1 · Quiz draft</div>${stage?'<div class="step">Week 2 · New quiz draft</div><div class="step">Week 3 · New quiz draft</div>':btn('Advance two weeks','advance()')}<small>Recurring work, when configured and supported.</small></div></div>`;break;case 2:title='Create your Dot';intro='Use this walkthrough, then open ChatGPT to do it for real.';{let steps=[['Open Dots','Visit the Dots area in ChatGPT. If it is unavailable, check your account eligibility.'],['Create or set up your Dot','Follow the current setup prompts. Give it a name such as Science Lab.'],['Describe your job','Tell it your subject, grade, class length and curriculum.'],['Assign one task','Ask for next week’s lesson draft. Review it before adding recurring work.']];html=`<div class="stage"><span class="tag">STEP ${stage+1} OF 4 · GUIDED WALKTHROUGH</span><h2>${steps[stage][0]}</h2><p>${steps[stage][1]}</p>${stage<3?btn('Next setup step','advance()','primary'):'<a href="https://chatgpt.com/dots/" target="_blank" rel="noopener">Open ChatGPT Dots ↗</a>'}</div><small>Illustrative steps, not a replica of the live interface. Availability and labels may vary.</small>`;}break;case 3:title='Teach it how you teach';intro='Give context once, then correct the Dot as you go.';html=subjectPicker()+`<div class="stage">${chat(`I teach grade 10 ${subject}. Classes are 50 minutes. Use simple language, inquiry activities and exit tickets.`,`I’ll draft 50-minute ${subject} lessons with an objective, activity and exit ticket. Please share your approved pacing guide and standards.`)}</div>`+promptBox(`I teach ${subject}. Ask me about my grade levels, class length, curriculum, resources and teaching style. Use only approved materials and ask before assuming missing details.`);break;case 4:title='Give it a real job';intro='Choose your subject and see a usable mini-lesson.';html=subjectPicker()+`<div class="stage">${chat(`Prepare a 50-minute lesson on ${s[0]}.`,`Here is a draft with a learning goal, practice and answer key.`)}${stage?`<div class="tile"><h3>${s[0]}</h3><p><b>Goal:</b> ${s[1]}</p><div class="step">5 min · Warm-up: recall prior knowledge</div><div class="step">10 min · Model the concept</div><div class="step">20 min · Guided practice: ${s[2]}</div><div class="step">10 min · Discuss reasoning</div><div class="step">5 min · Exit ticket: explain the answer</div><details><summary>Teacher answer key</summary>${s[3]}</details></div>`:''}</div>`+promptBox(`Draft a 50-minute ${subject} lesson on ${s[0]}. Include a measurable objective, timed activities, practice, exit ticket and verified answer key. Ask for my standards if missing.`);break;case 5:title='Follow a school day';intro='Tap a time to see what the Dot could prepare.';{let times=['6:00 AM','12:00 PM','3:30 PM'],outputs=['Morning brief: today’s objective, worksheet and lab reminders. Teacher checks materials before class.','Planning period: teacher reports a misconception. Dot drafts a five-minute practice activity.','After school: teacher shares anonymous observations. Dot proposes tomorrow’s warm-up and pacing adjustment.'];html=`<div class="row">${times.map((t,i)=>btn(t,`stage=${i};render()`,stage===i?'active':'')).join('')}</div><div class="stage"><span class="tag">${times[stage]}</span><h2>${['Before class','Between classes','After class'][stage]}</h2><div class="bubble">${outputs[stage]}</div></div>`+promptBox('On school days, prepare a morning brief at 6 AM with my approved schedule, objectives, materials and decisions. Confirm timezone and schedule with me before activating.');}break;case 6:title='Let it plan ahead';intro='See a possible weekly rhythm. Choose a day.';{let days=['Sun','Mon','Wed','Thu','Fri'],jobs=['Draft next week’s lessons and materials.','Prepare daily brief and review teacher feedback.','Review anonymous class totals and suggest reteaching.','Draft next week’s lab checklist and quiz.','Summarize pacing and ask what needs adjustment.'];html=`<div class="row">${days.map((d,i)=>btn(d,`stage=${i};render()`,stage===i?'active':'')).join('')}</div><div class="stage"><h2>${days[stage]} · ${['Plan','Teach','Check','Prepare','Reflect'][stage]}</h2><div class="bubble">${jobs[stage]}</div></div>`+promptBox('Every Sunday at 4 PM, draft the next school week using my approved pacing guide and calendar. Include materials, assessments and lab preparation. Ask me to approve changes. Confirm scheduling support and timezone first.');}break;case 7:title='Try a classroom challenge';intro='Choose a problem. Watch the Dot turn it into a draft.';{let a=scenarios[scenario];html=`<div class="cards">${scenarios.map((x,i)=>btn(x[0],`pick(${i})`,scenario===i?'active':'')).join('')}</div><div class="stage">${chat(a[1],a[2])}${stage?`<div class="tile"><h3>Draft deliverable</h3><pre>${esc(a[3])}</pre></div><p class="good">Your turn: verify and approve before using.</p>`:''}</div>`+promptBox(a[1]);}break;case 8:title='Keep the teacher in control';intro='Four quick decisions. No student information needed.';if(quiz>=quizData.length){html=`<div class="stage"><h2>${score} of 4 correct</h2><p>Remember: protect student data, verify science, approve labs and review communications.</p>${btn('Try again','quiz=0;score=0;answered=false;render()')}</div>`}else{let q=quizData[quiz];html=`<div class="stage"><span class="tag">QUESTION ${quiz+1} OF 4</span><h2>${q[0]}</h2>${q[1].map((a,i)=>`<button style="display:block;width:100%;margin:8px 0" ${answered?'disabled':''} class="${answered&&stage===i?'active':''}" onclick="answer(${i})">${a}</button>`).join('')}${answered?`<p role="status" class="${stage===q[2]?'good':'warn'}">${stage===q[2]?'Correct.':'Not quite.'} ${q[3]}</p>${btn('Continue','quiz++;answered=false;render()','primary')}`:''}</div>`}break;case 9:title='Build your own teaching Dot';intro='Fill in a few details. Get a prompt you can paste into your Dot.';html=`<label for="name">Dot name</label><input id="name" type="text" value="Science Lab">${subjectPicker()}<label for="grade">Grade level</label><input id="grade" type="text" value="10"> <label for="duration">Class length (minutes)</label><input id="duration" type="text" value="50"><label>Choose its jobs</label>${['Weekly lesson drafts','Daily morning brief','Quiz and answer key drafts','Lab preparation checklists','Science research briefs','Differentiated activities'].map((x,i)=>`<label style="font-weight:400"><input type="checkbox" class="job" value="${x}" ${i<3?'checked':''}> ${x}</label>`).join('')}<label for="when">Preferred planning time and timezone</label><input id="when" type="text" value="Sunday 4 PM, local time"><div class="row" style="margin:16px 0">${btn('Generate my instructions','generate()','primary')}</div><label for="result">Your copy-ready instructions</label><textarea id="result" readonly placeholder="Your instructions appear here."></textarea><div class="row">${btn('Copy instructions',"copy('result')")}<a href="https://chatgpt.com/dots/" target="_blank" rel="noopener">Open Dots ↗</a></div><p id="status" role="status"></p><details><summary>Trusted resources and further reading</summary><p><a href="https://help.openai.com/" target="_blank" rel="noopener">OpenAI Help Center (search Dots)</a> · <a href="https://www.nextgenscience.org/">NGSS</a> · <a href="https://www.nsta.org/">NSTA</a> · <a href="https://studentprivacy.ed.gov/">Student privacy guidance</a> · <a href="https://phet.colorado.edu/">PhET simulations</a></p></details>`;break;} $('panel').innerHTML=`<div class="eyebrow">Chapter ${page+1} / 10</div><h1 id="heading" tabindex="-1">${title}</h1><p class="muted">${intro}</p>${html}<div class="foot" ${page===0?'hidden':''}>${page?btn('← Back',`go(${page-1})`):''}${page===0?'':page<9?btn('Next →',`go(${page+1})`,'primary'):btn('Restart tour','go(0)')}</div>`;$('nav').innerHTML=names.map((n,i)=>`<button ${i===page?'aria-current="step" class="active"':''} onclick="go(${i})">${i+1}. ${n}${visited.has(i)&&i!==page?' ✓':''}</button>`).join('');$('progress').style.width=visited.size*10+'%';$('progress').parentElement.setAttribute('aria-valuenow',visited.size);$('count').textContent=visited.size+' of 10 chapters explored';
-if(page===9){if(builder){for(const k of ['name','grade','duration','when','result'])$(k).value=builder[k];document.querySelectorAll('.job').forEach((x,i)=>x.checked=builder.jobs[i]);$('status').textContent=builder.status}for(const el of document.querySelectorAll('#panel input,#panel select'))el.addEventListener('input',()=>{$('result').value='';$('status').textContent='Generate instructions to reflect your changes.'})}
-}
-function answer(i){if(answered)return;stage=i;answered=true;if(i===quizData[quiz][2])score++;render();document.querySelector('.stage .primary')?.focus({preventScroll:true})}function generate(){if(!/^\d+$/.test($('duration').value.trim())||Number($('duration').value)<1){$('status').textContent='Enter a positive class length in minutes.';$('duration').focus();return}let jobs=[...document.querySelectorAll('.job:checked')].map(x=>x.value);$('result').value=`You are ${$('name').value||'Science Lab'}, my high school teaching assistant. I teach grade ${$('grade').value} ${subject}, with ${$('duration').value}-minute classes.\n\nYour jobs: ${jobs.join('; ')||'Ask me which jobs to assign'}.\nPreferred planning time: ${$('when').value}. Confirm exact timezone, recurrence and supported scheduling before activating.\n\nAsk for my approved curriculum, standards, pacing guide and teaching preferences. Draft editable materials with clear objectives, inquiry activities and verified answer keys. Cite reliable sources and flag uncertainty. Use only school-approved tools and non-identifiable or authorized data. Never independently grade, contact students or parents, publish, or approve labs. I review all materials and safety procedures. Start with one sample deliverable and ask for feedback before expanding.`;$('status').textContent='Instructions ready.'; $('result').focus({preventScroll:true})}render();</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A visual science teacher’s guide to using a Dot for real classroom work and exploring a career change.">
+  <title>Dot Lab | A science teacher’s field guide</title>
+  <link rel="canonical" href="https://sciencedot.floydmethod.com/">
+  <link rel="stylesheet" href="/science-dot/guide.css">
+  <script src="/science-dot/guide.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="#main"><span class="brand-dot" aria-hidden="true"></span> Dot Lab</a>
+      <nav aria-label="Guide contents">
+        <a href="#start">Start here</a>
+        <a href="#cases">Classroom cases</a>
+        <a href="#build">Build a Dot</a>
+        <a href="#career">Career change</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">A science teacher’s field guide</p>
+        <h1 id="hero-title">The assembly cut your lab block in half.</h1>
+        <p>See how a Dot helps when the school day changes.</p>
+        <a class="button" href="#lab-case" data-open-case>Open the lab case <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="lab-sheet">
+        <div class="sheet-head"><span>Room 204</span><span>Thursday</span></div>
+        <figcaption>Osmosis lab</figcaption>
+        <div class="time-row original">
+          <span>Original block</span><strong>50 min</strong>
+          <div class="time-bar" aria-hidden="true"></div>
+        </div>
+        <div class="time-row shortened">
+          <span>After assembly</span><strong>25 min</strong>
+          <div class="time-bar" aria-hidden="true"></div>
+        </div>
+        <div class="sheet-note"><span aria-hidden="true">↳</span> Can the samples sit overnight?</div>
+      </figure>
+    </section>
+
+    <section id="start" class="guide-section" aria-labelledby="start-title">
+      <h2 id="start-title">Start here</h2>
+      <div class="starter-grid">
+        <details class="starter">
+          <summary><span>One request</span><strong>Draft an exit ticket</strong></summary>
+          <div class="starter-body">
+            <p class="mini-label">Class input</p>
+            <p>Grade 9. Students mixed up mass and weight.</p>
+            <div class="artifact mini-artifact"><strong>Exit ticket</strong><p>On the Moon, what changes: mass, weight, or both? Explain.</p></div>
+            <button class="text-button" type="button" data-copy="ticket-prompt" hidden>Copy prompt</button>
+            <template id="ticket-prompt">Draft a one-question Grade 9 exit ticket about mass versus weight. Use the Moon and add a two-sentence answer key I can review.</template>
+          </div>
+        </details>
+        <details class="starter">
+          <summary><span>Repeat work</span><strong>Set up a weekly brief</strong></summary>
+          <div class="starter-body">
+            <p class="mini-label">Friday input</p>
+            <p>Next week’s timetable + approved unit plan.</p>
+            <div class="artifact mini-artifact"><strong>Monday brief</strong><p>Prep list · one schedule conflict · decisions for me.</p></div>
+            <button class="text-button" type="button" data-copy="brief-prompt" hidden>Copy prompt</button>
+            <template id="brief-prompt">Use my approved unit plan and next week’s timetable to draft a Monday brief. List materials, flag conflicts, and ask what I need to decide. Confirm the timing, time zone, and scheduling support with me before setting a recurrence.</template>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="cases" class="guide-section" aria-labelledby="cases-title">
+      <h2 id="cases-title">Classroom cases</h2>
+      <div class="case-nav" role="tablist" aria-label="Classroom cases" hidden>
+        <button id="lab-tab" type="button" role="tab" aria-selected="true" aria-controls="lab-case">Shortened lab</button>
+        <button id="reteach-tab" type="button" role="tab" aria-selected="false" aria-controls="reteach-case">Reteach</button>
+        <button id="sub-tab" type="button" role="tab" aria-selected="false" aria-controls="sub-case">Sub day</button>
+      </div>
+
+      <article id="lab-case" class="case" aria-labelledby="lab-title">
+        <div class="case-copy">
+          <p class="kicker">Grade 10 biology</p>
+          <h3 id="lab-title">25 minutes. Six lab groups.</h3>
+          <dl class="case-input">
+            <div><dt>Give the Dot</dt><dd>Approved protocol, bell schedule, three balances.</dd></div>
+            <div><dt>Teacher decides</dt><dd>Can samples be stored overnight under the approved protocol?</dd></div>
+          </dl>
+        </div>
+        <div class="artifact">
+          <h4>Two ways to run Thursday</h4>
+          <div class="lab-options">
+            <div><span class="mini-label">If overnight storage is approved</span><strong>Thu: set up</strong><span>Fri: weigh + graph</span></div>
+            <div><span class="mini-label">If storage is off the table</span><strong>Thu: compare sample data</strong><span>Fri: run the full lab</span></div>
+          </div>
+          <details class="case-update">
+            <summary>Storage denied. See the revised plan.</summary>
+            <div class="day-grid">
+              <div><span class="mini-label">Thursday · 25 min</span><p>5 min predict → 12 min graph → 8 min explain.</p></div>
+              <div><span class="mini-label">Friday · prep list</span><p>Six group trays. Three balance stations. Print the approved protocol.</p></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article id="reteach-case" class="case" aria-labelledby="reteach-title">
+        <div class="case-copy">
+          <p class="kicker">Grade 9 physical science</p>
+          <h3 id="reteach-title">Same quiz. Two different misses.</h3>
+          <dl class="case-input">
+            <div><dt>Give the Dot</dt><dd>Anonymous counts from two sections.</dd></div>
+            <div><dt>Teacher decides</dt><dd>Keep practicing if more than 5 in a section still miss the skill.</dd></div>
+          </dl>
+        </div>
+        <div class="artifact">
+          <h4>What to reteach tomorrow</h4>
+          <div class="miss-chart" aria-label="Quiz results by section">
+            <div><strong>Section A</strong><span>12 of 30 missed axis units</span><meter min="0" max="30" value="12" aria-label="Section A misses">12 of 30</meter></div>
+            <div><strong>Section B</strong><span>11 of 28 misread slope</span><meter min="0" max="28" value="11" aria-label="Section B misses">11 of 28</meter></div>
+          </div>
+          <div class="day-grid chart-tasks">
+            <div><span class="mini-label">A · Exit ticket</span><p>Label both axes and units.</p></div>
+            <div><span class="mini-label">B · Exit ticket</span><p>Circle the steeper line. Explain the rate.</p></div>
+          </div>
+          <details class="case-update">
+            <summary>Next day. See who moves on.</summary>
+            <div class="day-grid">
+              <div><span class="mini-label">A · 4 of 30 still miss</span><p>Move on. Pull four for a check-in.</p></div>
+              <div><span class="mini-label">B · 8 of 28 still miss</span><p>Practice slope again with a new graph.</p></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article id="sub-case" class="case" aria-labelledby="sub-title">
+        <div class="case-copy">
+          <p class="kicker">Grade 8 earth science</p>
+          <h3 id="sub-title">You’re out. The lab can’t run.</h3>
+          <dl class="case-input">
+            <div><dt>Give the Dot</dt><dd>Watershed unit, two runoff maps, 50-minute block.</dd></div>
+            <div><dt>Teacher decides</dt><dd>Keep the evidence-based claim. Save the hands-on lab for later.</dd></div>
+          </dl>
+        </div>
+        <div class="artifact">
+          <h4>What goes in the sub folder</h4>
+          <ol class="packet">
+            <li><strong>Sub note</strong><span>Project both maps. Collect one written claim per student.</span></li>
+            <li><strong>Student task</strong><span>Circle a likely flood spot. Cite two features on the map.</span></li>
+            <li><strong>Return note</strong><span>Save three claims to discuss when the teacher returns.</span></li>
+          </ol>
+          <details class="case-update">
+            <summary>Wi-Fi is out. See the paper version.</summary>
+            <p>Print one two-map sheet per pair. Students mark the maps and turn in their own claim.</p>
+          </details>
+        </div>
+      </article>
+
+      <p class="field-note">Fictional cases. Use anonymous counts and approved materials. Review drafts before using them.</p>
+    </section>
+
+    <section id="build" class="guide-section" aria-labelledby="build-title">
+      <h2 id="build-title">Build a teaching Dot</h2>
+      <div class="build-layout">
+        <ol class="build-flow">
+          <li><strong>Pick one job</strong><span>Start small.</span></li>
+          <li><strong>Add class context</strong><span>Grade, subject, timing.</span></li>
+          <li><strong>Review one draft</strong><span>Check facts and approve.</span></li>
+        </ol>
+        <form id="dot-builder" class="artifact builder" hidden>
+          <div class="builder-fields">
+            <label>Grade <input name="grade" value="10" maxlength="30" required></label>
+            <label>Subject <input name="subject" value="Biology" maxlength="80" required></label>
+            <label>Class minutes <input name="minutes" type="number" value="50" min="1" max="300" required></label>
+            <label>First job
+              <select name="job">
+                <option>Draft next week’s prep brief</option>
+                <option>Draft exit tickets</option>
+                <option>Organize approved lab prep</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions">
+            <button class="button" type="submit">Build my instructions</button>
+            <a href="https://chatgpt.com/dots/" target="_blank" rel="noopener">Open ChatGPT Dots ↗</a>
+          </div>
+          <div id="builder-result" hidden>
+            <label for="dot-instructions">Your instructions</label>
+            <textarea id="dot-instructions" readonly rows="6"></textarea>
+            <button class="text-button" type="button" data-copy="dot-instructions">Copy instructions</button>
+          </div>
+        </form>
+        <noscript><p>Enable JavaScript to build custom instructions, or <a href="https://chatgpt.com/dots/">open ChatGPT Dots</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section id="career" class="guide-section career-section" aria-labelledby="career-title">
+      <div class="career-heading">
+        <p class="kicker">Bonus</p>
+        <h2 id="career-title">Explore a career beyond the classroom</h2>
+      </div>
+      <div class="career-map">
+        <div class="evidence"><span class="mini-label">Work you already did</span><strong>Rewrote lab directions after students kept skipping a step.</strong></div>
+        <div class="career-branch">
+          <div><h3>Instructional design</h3><p><strong>Shows:</strong> clearer learning steps.</p><p><strong>Test:</strong> turn the lab directions into a five-minute module.</p></div>
+          <div><h3>Customer education</h3><p><strong>Shows:</strong> spotting where a beginner gets stuck.</p><p><strong>Test:</strong> turn the same steps into a quick-start guide.</p></div>
+        </div>
+      </div>
+      <div class="career-plan">
+        <div class="plan-heading">
+          <h3>Four weeks. Four things to make.</h3>
+          <button class="text-button" type="button" data-copy="career-prompt" hidden>Copy the plan</button>
+        </div>
+        <ol class="week-grid">
+          <li><span>Week 1</span><strong>Role comparison</strong><p>Compare two job posts. Flag one skill gap.</p></li>
+          <li><span>Week 2</span><strong>Portfolio sample</strong><p>Build the module or the guide.</p></li>
+          <li><span>Week 3</span><strong>Résumé bullet</strong><p>Use real work and verified results.</p></li>
+          <li><span>Week 4</span><strong>Interview questions</strong><p>Ask someone what the job is like.</p></li>
+        </ol>
+        <template id="career-prompt">Help me explore a career change from science teaching. Ask what time I can set aside each week. Week 1: compare two job posts I provide. Map my real experience to each role and flag one gap. Week 2: help me plan one small portfolio sample using fictional materials. Week 3: draft a résumé bullet based on work I actually did. Ask before adding numbers or results. Week 4: draft questions for an informational interview. Give me one deliverable each week and wait for my feedback before moving on.</template>
+      </div>
+    </section>
+    <p id="copy-status" class="copy-status" role="status"></p>
+  </main>
+
+  <dialog id="manual-copy" aria-labelledby="manual-copy-label">
+    <form method="dialog">
+      <label id="manual-copy-label" for="manual-copy-text">Select and copy</label>
+      <textarea id="manual-copy-text" readonly rows="6"></textarea>
+      <button class="text-button">Close</button>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Dot Lab · Independent guide. Examples run here in your browser.</span>
+      <a href="https://www.floydmethod.com/">TFM Studio ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
