@@ -1,0 +1,10 @@
+import test from "node:test";import assert from "node:assert/strict";import {timeSpace,scenarios,assess} from "../src/distro-core.js";
+const basic={home:2000,shared:800,exclusive:0,hours:2500,days:365};
+test("2026 full-year shared example",()=>assert.equal((timeSpace(basic).rate*100).toFixed(2),"11.42"));
+test("part-year available hours",()=>{const r=timeSpace({...basic,days:100,hours:1200});assert.equal(r.available,2400);assert.equal(r.rate,.2)});
+test("mixed shared and exclusive",()=>assert.ok(Math.abs(timeSpace({...basic,exclusive:200}).rate-(.1+.4*2500/8760))<1e-10));
+test("exclusive only and all space",()=>assert.equal(timeSpace({...basic,shared:0,exclusive:2000,hours:0}).rate,1));
+test("zero business space",()=>assert.equal(timeSpace({...basic,shared:0,hours:0}).rate,0));
+test("invalid values rejected",()=>{for(const changes of [{home:0},{home:NaN},{shared:-1},{exclusive:1201},{days:366},{days:0},{days:1.5},{hours:9000},{hours:-1},{shared:0},{days:1,hours:25}])assert.throws(()=>timeSpace({...basic,...changes}))});
+test("five correct decisions never become verified passes without evidence",()=>{const a=assess(scenarios.map(x=>x.correct),[]);assert.equal(a.length,5);assert.ok(a.every(x=>x.status==="needs evidence"))});
+test("wrong choices fail, evidence self-report not certification",()=>{const a=assess(scenarios.map(x=>(x.correct+1)%3),[true,true,true,true,true]);assert.ok(a.every(x=>x.status==="fail"));assert.equal(assess(scenarios.map(x=>x.correct),[true])[0].status,"reported evidence")});
