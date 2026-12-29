@@ -182,7 +182,7 @@ html{scroll-behavior:smooth;scroll-padding-top:120px}
 <section class="band moss" id="intake"><div class="wrap">
 <div class="fhead">
 <div><h2>Your intake</h2><p class="sub" style="color:rgba(255,255,255,.86)">Seven short sections, about 10 minutes. Fields with <span style="color:#f3d6b8">*</span> are required. Big files go in a shared folder link, not here.</p></div>
-<div class="prog" aria-live="polite"><p id="progText">0 of 9 required answered</p><div class="meter"><i id="progBar"></i></div></div>
+
 </div>
 <nav class="jump" aria-label="Form sections">
 <a href="#s1">About you</a><a href="#s2">Links</a><a href="#s3">Photos and reels</a><a href="#s4">Bio and credits</a><a href="#s5">Site contact</a><a href="#s6">Look and feel</a><a href="#s7">Reach you</a>
@@ -284,13 +284,8 @@ const btn = document.getElementById('sendBtn');
 const pv = document.getElementById('pvNote');
 const err = document.getElementById('errNote');
 const req = [...form.querySelectorAll('[required]')];
-const bar = document.getElementById('progBar');
-const txt = document.getElementById('progText');
 const filled = el => el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && el.checkValidity();
 const update = () => {
-  const n = req.filter(filled).length;
-  bar.style.width = (n / req.length * 100) + '%';
-  txt.textContent = n + ' of ' + req.length + ' required answered';
   req.forEach(el => { if (filled(el)) el.classList.remove('bad'); });
 };
 form.addEventListener('input', update);

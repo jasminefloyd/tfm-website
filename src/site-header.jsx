@@ -12,7 +12,7 @@ export function Logo({ href }) {
   const Element = href ? "a" : "div";
   return (
     <Element className="logo" href={href}>
-      <img className="logo-icon" src="/jf_logo.png" alt="" aria-hidden="true" />
+      <img className="logo-icon" src="/jf_mark.png" alt="" aria-hidden="true" />
       <span>TFM Studio</span>
     </Element>
   );
