@@ -18,6 +18,10 @@
       "dest": "/tfm-studio/index.html"
     },
     {
+      "src": "^/privacy/?$",
+      "dest": "/privacy/index.html"
+    },
+    {
       "src": "^/$",
       "has": [
         {

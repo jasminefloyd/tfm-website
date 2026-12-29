@@ -114,6 +114,14 @@ function InquiryForm() {
       className="inquiry-form"
       action="https://formsubmit.co/admin@floydmethod.com"
       method="POST"
+      onSubmit={(e) => {
+        // Counts a press of Send once the browser's required-field checks pass.
+        // FormSubmit then shows its own page, so delivery itself isn't confirmed here.
+        if (typeof window.gtag === "function") {
+          const engagement = e.currentTarget.elements.engagement?.value || "unsure";
+          window.gtag("event", "home_inquiry_submit", { form_name: "home_inquiry", engagement, transport_type: "beacon" });
+        }
+      }}
     >
       <input type="hidden" name="_subject" value="New TFM Studio inquiry" />
       <input type="hidden" name="_template" value="table" />
@@ -358,7 +366,7 @@ function App() {
           </div>
           <div className="footer-bottom">
             <span>&copy; 2026 The Floyd Method Studio.</span>
-            <span>TFM Studio - Product Engineering Studio</span>
+            <span>TFM Studio - Product Engineering Studio · <a href="/privacy">Privacy</a></span>
           </div>
         </div>
       </footer>

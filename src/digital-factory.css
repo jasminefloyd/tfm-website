@@ -122,3 +122,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.factory-footer .tool-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+}

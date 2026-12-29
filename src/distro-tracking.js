@@ -15,9 +15,8 @@ const qa=attribution.utm_source==="qa"||params.get("qa")==="1";
 const attrs=Object.fromEntries(keys.filter(k=>allowed.test(attribution[k]||"")).map(k=>[k,attribution[k]]));
 function event(name, item=product){
  if(!item||qa)return;
- window.dataLayer=window.dataLayer||[];
- window.dataLayer.push({event:name,product_id:item,...attrs});
- // Connect these events to a consent-managed GA4/GTM tag; do not send twice.
+ // Sent once, to the site's Google Analytics tag (added to every page at build time).
+ if(typeof window.gtag==="function")window.gtag("event",name,{product_id:item,...attrs});
 }
 export function track(name){event(name)}
 export function localDownload(filename,text) {
