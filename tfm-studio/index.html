@@ -310,9 +310,17 @@ form.addEventListener('submit', e => {
   const t = setTimeout(() => ctrl.abort(), 25000);
   fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data), signal: ctrl.signal})
     .then(r => r.json().catch(() => ({})).then(j => ({ok: r.ok, j})))
-    .then(res => { clearTimeout(t); if (res.ok && String(res.j.success) === 'true') location.assign('/tfm-studio/thanks.html'); else fail(); })
+    .then(res => { clearTimeout(t); if (res.ok && String(res.j.success) === 'true') location.assign('/tfm-studio/thanks.html'); else fail(res.j && res.j.message); })
     .catch(() => { clearTimeout(t); fail(); });
-  function fail() { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = 'Send my intake'; err.hidden = false; }
+  function fail(msg) {
+    btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = 'Send my intake';
+    const m = String(msg || '');
+    if (m) console.warn('FormSubmit:', m);
+    err.textContent = /activat/i.test(m)
+      ? 'This form is waiting for a one-time activation, so your intake didn\u2019t send yet. Your answers are still here. Please try again later, or email them to admin@floydmethod.com.'
+      : 'Something went wrong and your intake didn\u2019t send. Your answers are still here, so please try again, or email them to admin@floydmethod.com.' + (m ? ' (' + m + ')' : '');
+    err.hidden = false; err.scrollIntoView({block: 'nearest'});
+  }
 });
 update();
 }
