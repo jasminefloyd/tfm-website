@@ -4,6 +4,7 @@ const navItems = [
   { href: "/digital-factory/", label: "Digital Factory" },
   { href: "/#how-we-work", label: "How We Work" },
   { href: "/#engagement", label: "Engagement" },
+  { href: "/tfm-studio", label: "TFM Studio" },
   { href: "/#inquiry", label: "Start Here" },
 ];
 

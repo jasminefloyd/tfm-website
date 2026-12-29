@@ -1,13 +1,30 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/digital-foundry", "destination": "/digital-factory/", "permanent": true },
-    { "source": "/digital-foundry/", "destination": "/digital-factory/", "permanent": true }
+    {
+      "source": "/digital-foundry",
+      "destination": "/digital-factory/",
+      "permanent": true
+    },
+    {
+      "source": "/digital-foundry/",
+      "destination": "/digital-factory/",
+      "permanent": true
+    }
   ],
   "routes": [
     {
+      "src": "^/tfm-studio/?$",
+      "dest": "/tfm-studio/index.html"
+    },
+    {
       "src": "^/$",
-      "has": [{ "type": "host", "value": "sciencedot\\.floydmethod\\.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "sciencedot\\.floydmethod\\.com"
+        }
+      ],
       "dest": "/science-dot.html"
     }
   ]

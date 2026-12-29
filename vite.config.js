@@ -11,6 +11,8 @@ export default defineConfig({
         agentRelease: fileURLToPath(new URL("./digital-factory/ai-agent-release-kit/index.html", import.meta.url)),
         makerMargin: fileURLToPath(new URL("./tools/maker-margin/index.html", import.meta.url)),
         rentalProperty: fileURLToPath(new URL("./tools/rental-property/index.html", import.meta.url)),
+        tfmStudio: fileURLToPath(new URL("./tfm-studio/index.html", import.meta.url)),
+        tfmStudioThanks: fileURLToPath(new URL("./tfm-studio/thanks.html", import.meta.url)),
       },
     },
   },

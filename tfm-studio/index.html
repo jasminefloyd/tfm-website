@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TFM Studio | Professional Portfolio Websites</title>
+    <meta name="description" content="Professional portfolio websites for actors, voice actors and narrators. Three designs to choose from, your real photos and credits, and a callback form to your inbox. $400.">
+    <link rel="canonical" href="https://www.floydmethod.com/tfm-studio">
+    <meta property="og:title" content="TFM Studio | Professional Portfolio Websites">
+    <meta property="og:description" content="Professional portfolio websites for actors, voice actors and narrators. Three designs to choose from, your real photos and credits, and a callback form to your inbox. $400.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.floydmethod.com/tfm-studio">
+    <meta property="og:image" content="https://www.floydmethod.com/tfm-studio/work/kendraholloway.jpg">
+    <meta name="theme-color" content="#fdfbf7">
+    <link rel="icon" type="image/png" href="/jf_logo.png">
+    <link rel="apple-touch-icon" href="/jf_logo.png">
+    <link rel="stylesheet" href="/src/styles.css">
+    <style>
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tfm{--bg:#fdfbf7;--fg:#1a1a16;--moss:#5d7052;--moss-d:#4a5b41;--clay:#c18c5d;--sand:#e6dccd;--muted:#f0ebe5;--mfg:#6c6c60;--line:#e5dfd5;--warn:#9a5b1e}
+.tfm *{box-sizing:border-box;min-width:0}
+@media(prefers-reduced-motion:reduce){.tfm *{transition:none!important;animation:none!important}}
+.tfm h1,.tfm h2,.tfm h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;margin:0}
+.tfm h1{font-size:clamp(36px,6vw,58px)}
+.tfm h1 em{font-style:italic;color:var(--moss)}
+.tfm h2{font-size:clamp(28px,4vw,40px)}
+.tfm h3{font-size:21px;font-weight:600}
+.tfm a{color:var(--moss-d)}
+.tfm .wrap{max-width:1120px;margin:0 auto;padding:0 max(20px,4vw)}
+.tfm .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;font:700 15.5px Nunito,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.tfm .btn.p{background:var(--moss);color:#fff}
+.tfm .btn.p:hover{background:var(--moss-d);transform:translateY(-1px);box-shadow:0 8px 18px rgba(93,112,82,.25)}
+.tfm .btn.o{background:#fff;color:var(--fg);border:1.5px solid var(--line)}
+.tfm .btn.o:hover{border-color:var(--clay);color:var(--clay)}
+.tfm .btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+.tfm .hero{padding:clamp(44px,7vw,84px) 0 clamp(32px,4vw,52px);text-align:center;display:grid;justify-items:center}
+.tfm .lead{font-size:18.5px;color:var(--mfg);max-width:36em;margin:20px auto 28px}
+.tfm .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.tfm .kick{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 16px;color:var(--mfg);font-weight:600;font-size:14px;margin-bottom:22px}
+.tfm .kick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--moss)}
+.tfm /* work carousel */
+.work{padding:0 0 clamp(48px,7vw,84px)}
+.tfm .whead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.tfm .arrows{display:flex;gap:10px}
+.tfm .arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--fg);cursor:pointer;display:grid;place-items:center}
+.tfm .arrows button:hover{border-color:var(--moss);color:var(--moss)}
+.tfm .arrows button:disabled{opacity:.4;cursor:default}
+.tfm .track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 12px}
+.tfm .track::-webkit-scrollbar{display:none}
+.tfm .slide{flex:0 0 min(100%,880px);scroll-snap-align:start;display:grid;gap:16px;margin:0}
+.tfm .frame{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 24px 50px rgba(26,26,22,.12)}
+.tfm .frame .tb{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--muted);font-size:13px;color:var(--mfg)}
+.tfm .frame .tb b{width:10px;height:10px;border-radius:50%;background:#d9cfbf;flex:none}
+.tfm .frame .tb span{margin-left:10px;background:#fff;border-radius:99px;padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tfm .frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.tfm .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.tfm .cap h3{font-size:22px}
+.tfm .cap p{margin:2px 0 0;color:var(--mfg);font-size:15px}
+.tfm .dots{display:flex;gap:8px;margin-top:8px}
+.tfm .dots button{width:10px;height:10px;padding:0;border-radius:99px;border:0;background:var(--line);cursor:pointer;transition:width .2s}
+.tfm .dots button[aria-current=true]{background:var(--moss);width:26px}
+.tfm /* steps */
+.band{padding:clamp(48px,7vw,84px) 0}
+.tfm .sand{background:var(--muted)}
+.tfm .moss{background:linear-gradient(155deg,var(--moss),var(--moss-d));color:#fff}
+.tfm .moss h2{color:#fff}
+.tfm .moss p{color:rgba(255,255,255,.86)}
+.tfm .sub{color:var(--mfg);max-width:40em;margin:12px 0 0;font-size:17.5px}
+.tfm .steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 20px;counter-reset:s}
+.tfm .steps li{counter-increment:s;position:relative;padding-top:64px;display:grid;gap:6px;align-content:start}
+.tfm .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--moss);color:#fff;font:700 18px Fraunces,serif;box-shadow:0 0 0 7px var(--muted);z-index:1}
+.tfm .steps li:not(:last-child)::after{content:"";position:absolute;top:22px;left:46px;right:-20px;height:2px;background:linear-gradient(90deg,var(--moss),#a9b59f)}
+.tfm .steps li:last-child::before{background:var(--clay)}
+.tfm .steps b{font:600 19px/1.25 Fraunces,serif}
+.tfm .steps span{color:var(--mfg);font-size:15px;max-width:22em}
+@media(max-width:900px){.tfm .steps{grid-template-columns:minmax(0,1fr);gap:28px}
+.tfm .steps li{padding:8px 0 0 70px;min-height:46px}
+.tfm .steps li:not(:last-child)::after{top:46px;left:22px;right:auto;bottom:-28px;width:2px;height:auto;background:linear-gradient(180deg,var(--moss),#a9b59f)}}
+.tfm .price{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;background:#fff;border-radius:24px;padding:clamp(22px,3.5vw,36px)}
+.tfm .amt{display:grid;justify-items:start}
+.tfm .amt b{font:700 clamp(52px,8vw,76px)/1 Fraunces,serif;color:var(--moss-d)}
+.tfm .amt span{color:var(--mfg);font-weight:700;font-size:15px;margin-top:6px}
+.tfm .pl h3{font-size:22px}
+.tfm .pl p{margin:8px 0 0;color:var(--mfg);max-width:46em}
+.tfm .pl .pay{font-size:13.5px;color:#8a8a7c}
+@media(max-width:560px){.tfm .price{grid-template-columns:minmax(0,1fr)}}
+.tfm .fine{margin:0;font-size:13.5px;color:#8a8a7c}
+.tfm /* form */
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.tfm .prog{min-width:220px;flex:0 1 300px}
+.tfm .prog p{margin:0 0 6px;font-size:14px;font-weight:700}
+.tfm .meter{height:10px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+.tfm .meter i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .3s}
+.tfm .jump{display:flex;gap:8px;overflow-x:auto;padding:22px 0 4px;scrollbar-width:thin}
+.tfm .jump a{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.35)}
+.tfm .jump a:hover,.tfm .jump a:focus-visible{background:rgba(255,255,255,.14)}
+.tfm form{display:grid;gap:22px;margin-top:34px}
+.tfm fieldset{margin:0;border:0;background:#fff;color:var(--fg);border-radius:24px;padding:clamp(22px,3.5vw,36px);display:grid;gap:18px;box-shadow:0 1px 2px rgba(26,26,22,.06)}
+.tfm legend{float:left;width:100%;padding:0;margin:0 0 4px;display:flex;gap:14px;align-items:baseline}
+.tfm legend span{font:700 clamp(22px,2.6vw,28px)/1.1 Fraunces,serif}
+.tfm legend small{font:700 13px Nunito,sans-serif;color:var(--moss);white-space:nowrap}
+.tfm .agree .req,.tfm .lt .req{white-space:nowrap}
+.tfm legend+*{clear:both}
+.tfm .hint{margin:-8px 0 0;color:var(--mfg);font-size:15px}
+.tfm .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;align-items:start}
+@supports (grid-template-rows:subgrid){.tfm .row>label{grid-row:span 3;grid-template-rows:subgrid;row-gap:8px}}
+.tfm label,.tfm .lab{display:grid;gap:8px;align-content:start;font-weight:700;font-size:15px}
+.tfm .lt{display:block;line-height:1.35}
+.tfm label small,.tfm .lab small{font-weight:400;color:var(--mfg);font-size:14px;line-height:1.4}
+.tfm .req{color:var(--clay)}
+.tfm input:not([type=checkbox]):not([type=radio]),.tfm select,.tfm textarea{display:block;width:100%;margin:0;font:16px/1.4 Nunito,sans-serif;color:var(--fg);background-color:var(--bg);border:1.5px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+.tfm input:not([type=checkbox]):not([type=radio]),.tfm select{height:52px;padding:0 16px}
+.tfm textarea{padding:12px 16px}
+.tfm textarea{min-height:120px;resize:vertical;line-height:1.5}
+.tfm select{appearance:none;padding-right:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235d7052' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 20px center}
+.tfm input:focus,.tfm select:focus,.tfm textarea:focus{outline:none;border-color:var(--moss);box-shadow:0 0 0 4px rgba(93,112,82,.16)}
+.tfm :is(input,select,textarea).bad{border-color:#b9472f;box-shadow:0 0 0 4px rgba(185,71,47,.12)}
+.tfm .chips{display:flex;flex-wrap:wrap;gap:9px}
+.tfm .chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);font-weight:600;cursor:pointer}
+.tfm .chips input{accent-color:var(--moss);width:17px;height:17px;margin:0}
+.tfm .chips label:has(input:checked){border-color:var(--moss);background:#eef2ea}
+.tfm .chips label:has(input:focus-visible){box-shadow:0 0 0 4px rgba(93,112,82,.2)}
+.tfm .agree{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.tfm .agree input{accent-color:var(--moss);width:20px;height:20px;margin:2px 0 0;flex:none}
+.tfm .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.tfm .send{display:grid;gap:14px;justify-items:start;background:#fff;border-radius:24px;padding:clamp(22px,3.5vw,36px)}
+.tfm .send p{margin:0;color:var(--mfg)}
+.tfm .send .btn{min-width:240px;font-size:16.5px}
+.tfm .send .btn[aria-busy=true]{opacity:.8;cursor:progress}
+.tfm .note{border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5}
+.tfm .note.err{background:#fbeae5;color:#8a3420}
+.tfm .note.ok{background:#eef2ea;color:var(--moss-d)}
+.tfm .note.pv{background:#fbf1e4;color:var(--warn)}
+.tfm footer{padding:36px 0 44px;color:var(--mfg);font-size:14px}
+.tfm footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.tfm :focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.tfm .skip{position:fixed;left:1rem;top:1rem;z-index:200;background:#fff;padding:.5rem .75rem;transform:translateY(calc(-100% - 1.5rem))}
+.tfm .skip:focus{transform:none}
+.tfm footer a{color:var(--mfg)}
+    </style>
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <div class="tfm">
+    <main id="main" tabindex="-1">
+<section class="wrap hero">
+<span class="kick">Professional Portfolio Websites</span>
+<h1>Portfolio websites for <em>performers</em></h1>
+<p class="lead">For actors, voice actors and narrators. Send your materials once, choose from three designs, and get a fast site with your real photos, reels and credits, plus a callback form that sends straight to your inbox.</p>
+<div class="acts"><a class="btn p" href="#intake">Start your intake</a><a class="btn o" href="#how">How it works</a></div>
+</section>
+
+<section class="wrap work" id="work" aria-roledescription="carousel" aria-label="See our work">
+<div class="whead"><h2>See our work</h2>
+<div class="arrows"><button type="button" id="prev" aria-label="Previous site"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="next" aria-label="Next site"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
+<div class="track" id="track" tabindex="0" aria-label="Example sites, use the arrow keys to move"></div>
+<div class="dots" id="dots"></div>
+</section>
+
+<section class="band sand" id="how"><div class="wrap">
+<h2>How it works</h2>
+<p class="sub">Six steps from this form to a live site, all for one price. You fill this in once, and we confirm the brief with you before anything is built.</p>
+<ol class="steps">
+<li><b>Send your materials</b><span>Fill in this form with your links, photos and credits, or point us to your existing website.</span></li>
+<li><b>Three designs</b><span>We make three different options, all with your own photos and details.</span></li>
+<li><b>You pick one</b><span>Choose the design you want and tell us any changes.</span></li>
+<li><b>We build it</b><span>Your site is built, reviewed and tested by the studio.</span></li>
+<li><b>Polish and publish</b><span>Final checks, visual polish and SEO improvements, plus a QR code page for events and headshots, then your site goes live.</span></li>
+<li><b>24 hours of edits</b><span>Send changes and requests for 24 hours after your site goes live.</span></li>
+</ol>
+<div class="price">
+<div class="amt"><b>$400</b><span>total</span></div>
+<div class="pl">
+<h3>Everything above is included</h3>
+<p>A 50% deposit ($200) starts your build, and the balance ($200) is due before your site goes live. Domain setup is included if you own one; if not, your site works at its free web address.</p>
+<p class="pay">Cash or Cash App preferred.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band moss" id="intake"><div class="wrap">
+<div class="fhead">
+<div><h2>Your intake</h2><p class="sub" style="color:rgba(255,255,255,.86)">Seven short sections, about 10 minutes. Fields with <span style="color:#f3d6b8">*</span> are required. Big files go in a shared folder link, not here.</p></div>
+<div class="prog" aria-live="polite"><p id="progText">0 of 9 required answered</p><div class="meter"><i id="progBar"></i></div></div>
+</div>
+<nav class="jump" aria-label="Form sections">
+<a href="#s1">About you</a><a href="#s2">Links</a><a href="#s3">Photos and reels</a><a href="#s4">Bio and credits</a><a href="#s5">Site contact</a><a href="#s6">Look and feel</a><a href="#s7">Reach you</a>
+</nav>
+
+<form id="intakeForm" action="https://formsubmit.co/admin@floydmethod.com" method="POST" novalidate>
+<input type="hidden" name="_subject" id="f_subject" value="New portfolio website intake">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://www.floydmethod.com/tfm-studio/thanks.html">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<fieldset id="s1"><legend><span>About you</span><small>1 of 7</small></legend>
+<div class="row"><label for="name"><span class="lt">Full name as it should appear on the site&nbsp;<span class="req" aria-hidden="true">*</span></span><input id="name" name="Full name" autocomplete="name" required></label><label for="tagline"><span class="lt">What you do, as a short tagline&nbsp;<span class="req" aria-hidden="true">*</span></span><input id="tagline" name="Tagline" placeholder="Actor · Voice actor · Audiobook narrator" required></label></div>
+<label for="altnames"><span class="lt">Stage, professional or pen names</span><input id="altnames" name="Other names"><small>Optional</small></label>
+</fieldset>
+
+<fieldset id="s2"><legend><span>Your links</span><small>2 of 7</small></legend>
+<label for="site"><span class="lt">Current website</span><input id="site" name="Current website" type="url" inputmode="url" placeholder="https://"><small>Leave blank if you don't have one yet.</small></label>
+<label for="links"><span class="lt">Profile and social links</span><textarea id="links" name="Profile and social links" placeholder="IMDb, Instagram, TikTok, YouTube, SoundCloud, Backstage, Actors Access, audiobook pages"></textarea><small>One link per line. Skip anything you don't have.</small></label>
+</fieldset>
+
+<fieldset id="s3"><legend><span>Photos, reels and audio</span><small>3 of 7</small></legend>
+<p class="hint">We only use your own photos. Share a folder of full-size originals (Google Drive, Dropbox or iCloud) that anyone with the link can view.</p>
+<label for="folder"><span class="lt">Shared folder link with your headshots and photos&nbsp;<span class="req" aria-hidden="true">*</span></span><input id="folder" name="Photo folder" type="url" inputmode="url" placeholder="https://" required><small>Mark your favorites and add photographer names in the folder if you'd like credits.</small></label>
+<label for="reels"><span class="lt">Reel, video and audio sample links</span><textarea id="reels" name="Reels, video and audio" style="min-height:96px"></textarea><small>One per line.</small></label>
+<label class="agree" for="own"><input type="checkbox" id="own" name="Photos and materials" value="Mine to use, or I have the photographer's permission" required><span>The photos and materials I'm sharing are mine to use, or I have the photographer's permission.&nbsp;<span class="req" aria-hidden="true">*</span></span></label>
+</fieldset>
+
+<fieldset id="s4"><legend><span>Bio, credits and press</span><small>4 of 7</small></legend>
+<label for="bio"><span class="lt">Bio&nbsp;<span class="req" aria-hidden="true">*</span></span><textarea id="bio" name="Bio" required></textarea><small>Paste it, or link to it.</small></label>
+<label for="credits"><span class="lt">Credits&nbsp;<span class="req" aria-hidden="true">*</span></span><textarea id="credits" name="Credits" required></textarea><small>Film, TV, theatre, voice, commercial. Paste them, link a résumé, or point us to IMDb.</small></label>
+<div class="lab"><span class="lt">Union affiliations</span><div class="chips"><label><input type="checkbox" id="u1" name="Unions" value="SAG-AFTRA">SAG-AFTRA</label><label><input type="checkbox" id="u2" name="Unions" value="Actors' Equity">Actors' Equity</label><label><input type="checkbox" id="u3" name="Unions" value="AGVA">AGVA</label><label><input type="checkbox" id="u4" name="Unions" value="Other">Other</label><label><input type="checkbox" id="u5" name="Unions" value="Non-union">Non-union</label></div></div>
+<div class="row"><label for="rep"><span class="lt">Representation</span><textarea id="rep" name="Representation" style="min-height:96px"></textarea><small>Agent or manager and their contact, if any.</small></label><label for="press"><span class="lt">Press, reviews and awards</span><textarea id="press" name="Press and awards" style="min-height:96px"></textarea><small>One per line, each with its link.</small></label></div>
+</fieldset>
+
+<fieldset id="s5"><legend><span>Contact on your site</span><small>5 of 7</small></legend>
+<div class="row"><label for="showemail"><span class="lt">Email to show on the site&nbsp;<span class="req" aria-hidden="true">*</span></span><input id="showemail" name="Email to show" required><small>Or write "form only".</small></label><label for="showphone"><span class="lt">Phone to show on the site</span><input id="showphone" name="Phone to show"><small>Or write "don't show".</small></label></div>
+<label for="formto"><span class="lt">Where your site's callback form should send&nbsp;<span class="req" aria-hidden="true">*</span></span><input id="formto" name="Callback form sends to" type="email" inputmode="email" required><small>This inbox gets one activation email the first time someone uses your form.</small></label>
+<div class="row"><label for="domain"><span class="lt">Custom domain you own</span><input id="domain" name="Custom domain" placeholder="yourname.com"><small>Leave blank if you don't have one.</small></label><label for="dns"><span class="lt">Who hosts your domain</span><select id="dns" name="Domain host"><option value="">Select one</option><option>GoDaddy</option><option>Namecheap</option><option>Squarespace (incl. former Google Domains)</option><option>Wix</option><option>Cloudflare</option><option>Other</option><option>Not sure</option></select></label></div>
+</fieldset>
+
+<fieldset id="s6"><legend><span>Look and feel</span><small>6 of 7</small></legend>
+<div class="lab"><span class="lt">The feel you want</span><div class="chips"><label><input type="checkbox" id="v1" name="Feel" value="Cinematic">Cinematic</label><label><input type="checkbox" id="v2" name="Feel" value="Bright">Bright</label><label><input type="checkbox" id="v3" name="Feel" value="Editorial">Editorial</label><label><input type="checkbox" id="v4" name="Feel" value="Warm">Warm</label><label><input type="checkbox" id="v5" name="Feel" value="Minimal">Minimal</label><label><input type="checkbox" id="v6" name="Feel" value="Bold">Bold</label><label><input type="checkbox" id="v7" name="Feel" value="Classic">Classic</label><label><input type="checkbox" id="v8" name="Feel" value="Playful">Playful</label></div><small>Pick any.</small></div>
+<label for="likes"><span class="lt">Sites you like, colors, or anything to avoid</span><textarea id="likes" name="Style notes"></textarea></label>
+</fieldset>
+
+<fieldset id="s7"><legend><span>How to reach you</span><small>7 of 7</small></legend>
+<div class="row"><label for="email"><span class="lt">Email&nbsp;<span class="req" aria-hidden="true">*</span></span><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required></label><label for="phone"><span class="lt">Phone</span><input id="phone" name="Phone" type="tel" inputmode="tel" autocomplete="tel"><small>Optional</small></label></div>
+<div class="row"><label for="way"><span class="lt">Best way to reach you</span><select id="way" name="Best way to reach"><option value="">Select one</option><option>Email</option><option>Phone call</option><option>Text message</option></select></label><label for="when"><span class="lt">Best time</span><select id="when" name="Best time"><option value="">Select one</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></label></div>
+</fieldset>
+
+<div class="send">
+<button type="submit" class="btn p" id="sendBtn">Send my intake</button>
+<div class="note pv" id="pvNote" hidden role="status"></div>
+<div class="note err" id="errNote" hidden role="alert">Something went wrong and your intake didn't send. Please try again, or email it to admin@floydmethod.com.</div>
+</div>
+</form>
+</div></section>
+</main>
+    <footer><div class="wrap"><span>© 2026 The Floyd Method Studio</span><a href="/">TFM Studio home</a></div></footer>
+    </div>
+    <script type="module" src="/src/tfm-studio-header.jsx"></script>
+    <script>
+{
+const sites = [
+  {name: 'Kendra Holloway', what: 'Actor, audiobook narrator and cultural storyteller', url: 'https://kendraholloway.github.io/portfolio/', host: 'kendraholloway.github.io/portfolio', img: '/tfm-studio/work/kendraholloway.jpg'},
+  {name: 'Jasmine Floyd', what: 'Product manager and AI product strategist', url: 'https://jasmine.floydmethod.com/', host: 'jasmine.floydmethod.com', img: '/tfm-studio/work/jasmine-floyd.jpg'}
+];
+const track = document.getElementById('track'), dots = document.getElementById('dots');
+const prev = document.getElementById('prev'), next = document.getElementById('next');
+track.innerHTML = sites.map((x, i) => `<figure class="slide" aria-roledescription="slide" aria-label="${i + 1} of ${sites.length}: ${x.name}">
+<div class="frame"><div class="tb"><b></b><b></b><b></b><span>${x.host}</span></div><img src="${x.img}" alt="Home page of ${x.name}'s website" width="1280" height="800" loading="${i ? 'lazy' : 'eager'}"></div>
+<figcaption class="cap"><div><h3>${x.name}</h3><p>${x.what}</p></div><a class="btn o sm" href="${x.url}" target="_blank" rel="noopener">Visit the site</a></figcaption></figure>`).join('');
+dots.innerHTML = sites.map(x => `<button type="button" aria-label="Show ${x.name}'s site"></button>`).join('');
+const slides = [...track.children], dbtn = [...dots.children];
+let cur = 0;
+const off = el => el.offsetLeft - track.offsetLeft;
+const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({left: off(slides[i]), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+const mark = () => {
+  const l = track.scrollLeft, max = track.scrollWidth - track.clientWidth;
+  cur = l >= max - 4 ? slides.length - 1 : slides.reduce((b, el, i) => Math.abs(off(el) - l) < Math.abs(off(slides[b]) - l) ? i : b, 0);
+  dbtn.forEach((d, i) => d.setAttribute('aria-current', i === cur));
+  prev.disabled = l < 4; next.disabled = l > max - 4;
+};
+prev.onclick = () => go(cur - 1); next.onclick = () => go(cur + 1);
+dbtn.forEach((d, i) => d.onclick = () => go(i));
+track.addEventListener('scroll', () => requestAnimationFrame(mark), {passive: true});
+track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
+const ro = new ResizeObserver(mark); ro.observe(track);
+mark();
+}
+</script>
+    <script>
+{
+const LIVE = true;
+const form = document.getElementById('intakeForm');
+const btn = document.getElementById('sendBtn');
+const pv = document.getElementById('pvNote');
+const err = document.getElementById('errNote');
+const req = [...form.querySelectorAll('[required]')];
+const bar = document.getElementById('progBar');
+const txt = document.getElementById('progText');
+const filled = el => el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && el.checkValidity();
+const update = () => {
+  const n = req.filter(filled).length;
+  bar.style.width = (n / req.length * 100) + '%';
+  txt.textContent = n + ' of ' + req.length + ' required answered';
+  req.forEach(el => { if (filled(el)) el.classList.remove('bad'); });
+};
+form.addEventListener('input', update);
+form.addEventListener('change', update);
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  err.hidden = true; pv.hidden = true;
+  const bad = req.filter(el => !filled(el));
+  bad.forEach(el => el.classList.add('bad'));
+  if (bad.length) { bad[0].focus(); bad[0].scrollIntoView({block: 'center'}); return; }
+  const name = document.getElementById('name').value.trim();
+  document.getElementById('f_subject').value = 'New portfolio website intake: ' + name;
+  if (!LIVE) {
+    pv.textContent = 'Preview only: nothing was sent. When this goes live, ' + name + '\u2019s answers will arrive by email and they\u2019ll see a thank-you page.';
+    pv.hidden = false;
+    return;
+  }
+  btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Sending\u2026';
+  const data = {};
+  new FormData(form).forEach((v, k) => { if (k === '_next') return; data[k] = data[k] ? data[k] + ', ' + v : v; });
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 25000);
+  fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data), signal: ctrl.signal})
+    .then(r => r.json().catch(() => ({})).then(j => ({ok: r.ok, j})))
+    .then(res => { clearTimeout(t); if (res.ok && String(res.j.success) === 'true') location.assign('/tfm-studio/thanks.html'); else fail(); })
+    .catch(() => { clearTimeout(t); fail(); });
+  function fail() { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = 'Send my intake'; err.hidden = false; }
+});
+update();
+}
+</script>
+  </body>
+</html>
