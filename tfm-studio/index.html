@@ -188,12 +188,11 @@ html{scroll-behavior:smooth;scroll-padding-top:120px}
 <a href="#s1">About you</a><a href="#s2">Links</a><a href="#s3">Photos and reels</a><a href="#s4">Bio and credits</a><a href="#s5">Site contact</a><a href="#s6">Look and feel</a><a href="#s7">Reach you</a>
 </nav>
 
-<form id="intakeForm" action="https://formsubmit.co/admin@floydmethod.com" method="POST" novalidate>
-<input type="hidden" name="_subject" id="f_subject" value="New portfolio website intake">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="https://www.floydmethod.com/tfm-studio/thanks.html">
-<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<form id="intakeForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+<input type="hidden" name="access_key" value="d1acac7a-b3f7-4345-9551-c2ae16ae4a33">
+<input type="hidden" name="subject" id="f_subject" value="New portfolio website intake">
+<input type="hidden" name="redirect" value="https://www.floydmethod.com/tfm-studio/thanks.html">
+<input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true" autocomplete="off">
 
 <fieldset id="s1"><legend><span>About you</span><small>1 of 7</small></legend>
 <div class="row"><label for="name"><span class="lt">Full name as it should appear on the site&nbsp;<span class="req" aria-hidden="true">*</span></span><input id="name" name="Full name" autocomplete="name" required></label><label for="tagline"><span class="lt">What you do, as a short tagline&nbsp;<span class="req" aria-hidden="true">*</span></span><input id="tagline" name="Tagline" placeholder="Actor · Voice actor · Audiobook narrator" required></label></div>
@@ -292,6 +291,7 @@ form.addEventListener('input', update);
 form.addEventListener('change', update);
 form.addEventListener('submit', e => {
   e.preventDefault();
+  if (btn.disabled) return;
   err.hidden = true; pv.hidden = true;
   const bad = req.filter(el => !filled(el));
   bad.forEach(el => el.classList.add('bad'));
@@ -303,22 +303,28 @@ form.addEventListener('submit', e => {
     pv.hidden = false;
     return;
   }
+  if (form.elements.botcheck.checked) return;
+  if (!form.elements.access_key.value || form.elements.access_key.value === 'WEB3FORMS_ACCESS_KEY_PENDING') {
+    err.textContent = 'Our intake service is temporarily unavailable. Please email admin@floydmethod.com.';
+    err.hidden = false;
+    return;
+  }
   btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Sending\u2026';
   const data = {};
-  new FormData(form).forEach((v, k) => { if (k === '_next') return; data[k] = data[k] ? data[k] + ', ' + v : v; });
+  new FormData(form).forEach((v, k) => { if (k === 'redirect') return; data[k] = data[k] ? data[k] + ', ' + v : v; });
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 25000);
-  fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data), signal: ctrl.signal})
+  fetch(form.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data), signal: ctrl.signal})
     .then(r => r.json().catch(() => ({})).then(j => ({ok: r.ok, j})))
     .then(res => { clearTimeout(t); if (res.ok && String(res.j.success) === 'true') location.assign('/tfm-studio/thanks.html'); else fail(res.j && res.j.message); })
     .catch(() => { clearTimeout(t); fail(); });
   function fail(msg) {
     btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = 'Send my intake';
     const m = String(msg || '');
-    if (m) console.warn('FormSubmit:', m);
-    err.textContent = /activat/i.test(m)
-      ? 'This form is waiting for a one-time activation, so your intake didn\u2019t send yet. Your answers are still here. Please try again later, or email them to admin@floydmethod.com.'
-      : 'Something went wrong and your intake didn\u2019t send. Your answers are still here, so please try again, or email them to admin@floydmethod.com.' + (m ? ' (' + m + ')' : '');
+    // Never put provider responses or submitted personal data into the page or console.
+    err.textContent = /rate limit|too many|quota/i.test(m)
+      ? 'Our intake service is temporarily unavailable. Your answers are still here. Please try later or email admin@floydmethod.com.'
+      : 'We could not confirm delivery of your intake. Your answers are still here. Please try again, or email admin@floydmethod.com.';
     err.hidden = false; err.scrollIntoView({block: 'nearest'});
   }
 });
