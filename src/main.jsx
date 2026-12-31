@@ -109,15 +109,49 @@ function ProductIllustration() {
 }
 
 function InquiryForm() {
+  const [submission, setSubmission] = React.useState("idle");
+  const submitting = React.useRef(false);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (submitting.current || !form.reportValidity() || form.elements.botcheck.checked) return;
+
+    submitting.current = true;
+    setSubmission("sending");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25000);
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+        signal: controller.signal,
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || String(result?.success) !== "true") throw new Error("Inquiry not confirmed");
+      form.reset();
+      setSubmission("success");
+    } catch {
+      // Preserve the inquiry on errors and never expose provider responses or submitted data.
+      setSubmission("error");
+    } finally {
+      clearTimeout(timeout);
+      submitting.current = false;
+    }
+  }
+
   return (
     <form
       className="inquiry-form"
-      action="https://formsubmit.co/admin@floydmethod.com"
+      action="https://api.web3forms.com/submit"
       method="POST"
+      onSubmit={handleSubmit}
     >
-      <input type="hidden" name="_subject" value="New TFM Studio inquiry" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="access_key" value="d1acac7a-b3f7-4345-9551-c2ae16ae4a33" />
+      <input type="hidden" name="subject" value="New TFM Studio inquiry" />
+      <input type="checkbox" name="botcheck" hidden tabIndex={-1} aria-hidden="true" autoComplete="off" />
       <div className="form-row">
         <div className="form-group">
           <label htmlFor="name">Your name</label>
@@ -151,9 +185,15 @@ function InquiryForm() {
           required
         />
       </div>
-      <button type="submit" className="form-submit">
-        Send inquiry
+      <button type="submit" className="form-submit" disabled={submission === "sending"} aria-busy={submission === "sending"}>
+        {submission === "sending" ? "Sending…" : "Send inquiry"}
       </button>
+      {submission === "success" && (
+        <p role="status" className="text-center text-sm direct-email">Thanks for reaching out. Your inquiry has been submitted.</p>
+      )}
+      {submission === "error" && (
+        <p role="alert" className="text-center text-sm direct-email">We could not confirm delivery of your inquiry. Your answers are still here. Please try again or email us directly below.</p>
+      )}
       <p className="text-center text-sm direct-email">
         Or email us directly: <a href="mailto:admin@floydmethod.com">admin@floydmethod.com</a>
       </p>
