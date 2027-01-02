@@ -137,7 +137,16 @@ html{scroll-behavior:smooth;scroll-padding-top:120px}
 .tfm .skip{position:fixed;left:1rem;top:1rem;z-index:200;background:#fff;padding:.5rem .75rem;transform:translateY(calc(-100% - 1.5rem))}
 .tfm .skip:focus{transform:none}
 .tfm footer a{color:var(--mfg)}
-    </style>
+    .tfm .faq{margin-top:28px;display:grid;gap:12px;max-width:860px}
+.tfm .faq details{background:#fff;border-radius:20px;border:1px solid var(--line)}
+.tfm .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font:600 19px/1.3 Fraunces,Georgia,serif;color:var(--fg)}
+.tfm .faq summary::-webkit-details-marker{display:none}
+.tfm .faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--muted);color:var(--moss-d);font:600 20px/1 Nunito,sans-serif;transition:transform .2s}
+.tfm .faq details[open] summary::after{transform:rotate(45deg)}
+.tfm .faq details p{margin:0;padding:0 24px 22px;color:var(--mfg);max-width:44em}
+.tfm .faq details a{color:var(--moss-d);font-weight:700}
+</style>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I request changes to my site?", "acceptedAnswer": {"@type": "Answer", "text": "Email admin@floydmethod.com with your website address and “Site requests” in the subject line, for example “Site requests: yourname.com”. In the email, list the changes you want, with any details or examples that help, like links, screenshots or the exact wording."}}, {"@type": "Question", "name": "How much does a portfolio website cost?", "acceptedAnswer": {"@type": "Answer", "text": "$400 total. That covers the three designs, the build, final polish, your QR code page, domain setup if you own a domain, and 24 hours of edits after your site goes live."}}, {"@type": "Question", "name": "How does payment work?", "acceptedAnswer": {"@type": "Answer", "text": "A 50% deposit ($200) starts your build, and the balance ($200) is due before your site goes live. Cash or Cash App preferred."}}, {"@type": "Question", "name": "Do I need my own domain?", "acceptedAnswer": {"@type": "Answer", "text": "No. If you own one, connecting it is included. If you don’t, your site works at its free web address."}}]}</script>
   </head>
   <body>
     <div id="site-header"></div>
@@ -238,6 +247,15 @@ html{scroll-behavior:smooth;scroll-padding-top:120px}
 <div class="note err" id="errNote" hidden role="alert">Something went wrong and your intake didn't send. Please try again, or email it to admin@floydmethod.com.</div>
 </div>
 </form>
+</div></section>
+<section class="band sand" id="faq"><div class="wrap">
+<h2>Questions</h2>
+<div class="faq">
+<details><summary>How do I request changes to my site?</summary><p>Email <a href="mailto:admin@floydmethod.com?subject=Site%20requests%3A%20">admin@floydmethod.com</a> with your website address and “Site requests” in the subject line, for example “Site requests: yourname.com”. In the email, list the changes you want, with any details or examples that help, like links, screenshots or the exact wording.</p></details>
+<details><summary>How much does a portfolio website cost?</summary><p>$400 total. That covers the three designs, the build, final polish, your QR code page, domain setup if you own a domain, and 24 hours of edits after your site goes live.</p></details>
+<details><summary>How does payment work?</summary><p>A 50% deposit ($200) starts your build, and the balance ($200) is due before your site goes live. Cash or Cash App preferred.</p></details>
+<details><summary>Do I need my own domain?</summary><p>No. If you own one, connecting it is included. If you don’t, your site works at its free web address.</p></details>
+</div>
 </div></section>
 </main>
     <footer><div class="wrap"><span>© 2026 The Floyd Method Studio</span><a href="/">TFM Studio home</a></div></footer>
